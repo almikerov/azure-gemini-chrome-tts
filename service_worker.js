@@ -113,7 +113,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   }
 
   if (message.type === "TEST_TTS") {
-    synthesizeWithEngine(message.text || "Hello from text to speech.")
+    synthesizeWithEngine(message.text || "Hello from text to speech. This is a short voice test.")
       .then(() => sendResponse({ ok: true }))
       .catch((error) => sendResponse({ ok: false, error: getErrorMessage(error) }));
     return true;

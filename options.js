@@ -7,7 +7,7 @@ const DEFAULT_SETTINGS = {
   languageCode: "auto",
   languageName: "Auto-detect",
   ignoreOtherLanguages: false,
-  testText: "Hello from Google AI Studio text to speech. This is a short voice test.",
+  testText: "Hello from text to speech. This is a short voice test.",
   maxCharacters: 3500
 };
 
