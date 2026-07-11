@@ -1,24 +1,33 @@
-# Gemini Selection Reader
+# Azure/Gemini Selection Reader
 
-Personal Chrome extension that reads selected text through a signed-in Google AI Studio text-to-speech page.
+Personal Chrome extension that reads selected text with either Azure Neural TTS or Google AI Studio Gemini TTS.
+
+## TTS engines
+
+- **Azure Neural TTS**: runs in the background through the Edge/Azure speech WebSocket and plays audio directly in the extension.
+- **Gemini / Google AI Studio TTS**: opens or reuses a signed-in Google AI Studio speech page, inserts the selected text, and starts generation there.
 
 ## Install
 
 1. Open `chrome://extensions`.
 2. Turn on **Developer mode**.
 3. Click **Load unpacked**.
-4. Select this folder: `gemini-tts-selection-extension`.
-5. Open the extension settings and click **Open AI Studio**.
-6. Sign in to Google AI Studio and choose the voice/settings you want there.
+4. Select the repository folder that contains `manifest.json`.
+5. Open the extension settings.
+6. Choose the TTS engine and voice/settings you want.
+
+For Gemini mode, click **Open AI Studio**, sign in, and configure the voice/settings in AI Studio.
 
 ## Use
 
 Select text on a page, then either:
 
-- right-click it and choose **Read selected text with Google AI Studio**
-- press **Ctrl+Shift+1**
+- right-click it and choose **Read Selected Text**
+- press **Alt+Space**
 
-The extension opens or reuses `https://aistudio.google.com/u/1/generate-speech?model=gemini-3.1-flash-tts-preview` in a non-active tab, inserts the selected text, and starts generation from that page. Your Google account and TTS settings stay inside AI Studio.
+In Azure mode, playback starts directly in the background.
+
+In Gemini mode, the extension opens or reuses `https://aistudio.google.com/u/1/generate-speech?model=gemini-3.1-flash-tts-preview` in a non-active tab. Your Google account and Gemini TTS settings stay inside AI Studio.
 
 Use the popup button **Stop** to stop playback.
 
@@ -28,7 +37,8 @@ You can change the shortcut from the extension settings or at `chrome://extensio
 
 - No Gemini API keys are used or stored.
 - No direct Gemini API requests are made.
-- The first setup still needs a visible AI Studio tab so you can sign in and configure the voice.
+- Azure mode uses the public Edge/Azure speech endpoint used by Microsoft read-aloud voices.
+- Gemini mode still needs a visible AI Studio tab for first setup so you can sign in and configure the voice.
 - If Google changes the AI Studio page layout, the extension may need selector updates.
 
 ## Language filtering
