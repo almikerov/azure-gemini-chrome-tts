@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TTS Selection Reader Settings</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="settings-shell">
+      <section class="panel">
+        <div class="header">
+          <div>
+            <h1>TTS Selection Reader</h1>
+            <p>Reads selected text using your preferred TTS engine.</p>
+          </div>
+          <span id="saveState" class="state">Not saved</span>
+        </div>
+
+        <form id="settingsForm">
+          <div class="section">
+            <h2>TTS Engine</h2>
+            <div class="grid">
+              <label>
+                <span>Engine</span>
+                <select id="engine">
+                   <option value="gemini">Google AI Studio (Gemini)</option>
+                   <option value="azure">Azure Neural (Edge TTS)</option>
+                </select>
+              </label>
+              <div id="azureOptionsContainer" style="display: none; grid-column: 1 / -1; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                <label>
+                  <span>Azure Voice</span>
+                  <select id="azureVoice"></select>
+                </label>
+                <label>
+                  <span>Speech Rate (<span id="azureRateVal">0</span>%)</span>
+                  <input type="range" id="azureRate" min="-50" max="50" step="5" value="0">
+                </label>
+                <label>
+                  <span>Speech Pitch (<span id="azurePitchVal">0</span>%)</span>
+                  <input type="range" id="azurePitch" min="-50" max="50" step="5" value="0">
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="section" id="geminiSection">
+            <h2>Google AI Studio</h2>
+            <label>
+              <span>AI Studio TTS page</span>
+              <input id="aiStudioUrl" type="url" spellcheck="false" placeholder="https://aistudio.google.com/u/1/generate-speech?model=gemini-3.1-flash-tts-preview">
+            </label>
+            <p class="hint">Sign in and choose your voice/settings on this page once. After that the extension reuses the page in a background tab.</p>
+
+            <div class="actions">
+              <button id="openStudioButton" type="button" class="secondary">Open AI Studio</button>
+            </div>
+          </div>
+
+          <div class="section">
+            <h2>Keyboard shortcut</h2>
+            <div class="shortcut-row">
+              <div>
+                <p class="shortcut-value" id="shortcutCurrent">Loading...</p>
+                <p class="hint">Chrome manages extension shortcuts. Open <code>chrome://extensions/shortcuts</code> to change it.</p>
+              </div>
+              <button id="shortcutButton" type="button" class="secondary">Change shortcut</button>
+            </div>
+          </div>
+
+          <div class="section">
+            <h2>Text handling</h2>
+            <div class="grid">
+              <label>
+                <span>Supported language</span>
+                <select id="language"></select>
+              </label>
+              <label>
+                <span>Maximum selected characters</span>
+                <input id="maxCharacters" type="number" min="200" max="12000" step="100">
+              </label>
+            </div>
+            <label class="checkbox-row">
+              <input id="ignoreOtherLanguages" type="checkbox">
+              <span>Ignore other languages</span>
+            </label>
+            <p class="hint">Language filtering is script-based. It helps with mixed Cyrillic/Latin selections, but cannot reliably separate Latin-script languages from each other.</p>
+
+            <label>
+              <span>Custom test text</span>
+              <textarea id="testText" rows="4" placeholder="Text to use when pressing Test"></textarea>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="submit">Save</button>
+            <button id="testButton" type="button" class="secondary">Test TTS</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="notes">
+        <h2>How to use</h2>
+        <ol>
+          <li>Select your preferred TTS engine.</li>
+          <li>For Google AI Studio, sign in and choose your voice settings.</li>
+          <li>Select text on any page.</li>
+          <li>Right-click and choose "Read Selected Text" or use the keyboard shortcut.</li>
+        </ol>
+      </section>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

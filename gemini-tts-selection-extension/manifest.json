@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "TTS Selection Reader",
+  "description": "Reads selected text using your preferred TTS engine (Gemini or Azure).",
+  "version": "1.1.2",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "declarativeNetRequest",
+    "offscreen",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://aistudio.google.com/*",
+    "wss://speech.platform.bing.com/*"
+  ],
+  "background": {
+    "service_worker": "service_worker.js",
+    "type": "module"
+  },
+  "sandbox": {
+    "pages": [
+      "sandbox.html"
+    ]
+  },
+  "action": {
+    "default_title": "TTS Selection Reader",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "commands": {
+    "read-selection": {
+      "suggested_key": {
+        "default": "Alt+Space"
+      },
+      "description": "Read selected text"
+    }
+  }
+}
